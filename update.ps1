@@ -4,11 +4,6 @@ $targetDirectory = $PSScriptRoot
 $textureDirectory = Join-Path $PSScriptRoot "textures"
 $assets = @(
     @{ Name = "MiniCraft3D.exe"; Target = (Join-Path $targetDirectory "MiniCraft3D.exe"); MinimumSize = 20000 },
-    @{ Name = "glfw3.dll"; Target = (Join-Path $targetDirectory "glfw3.dll"); MinimumSize = 10000 },
-    @{ Name = "glew32.dll"; Target = (Join-Path $targetDirectory "glew32.dll"); MinimumSize = 10000 },
-    @{ Name = "libstdc++-6.dll"; Target = (Join-Path $targetDirectory "libstdc++-6.dll"); MinimumSize = 10000 },
-    @{ Name = "libgcc_s_seh-1.dll"; Target = (Join-Path $targetDirectory "libgcc_s_seh-1.dll"); MinimumSize = 10000 },
-    @{ Name = "libwinpthread-1.dll"; Target = (Join-Path $targetDirectory "libwinpthread-1.dll"); MinimumSize = 10000 },
     @{ Name = "atlas.ppm"; Target = (Join-Path $textureDirectory "atlas.ppm"); MinimumSize = 1000 }
 )
 $staged = @()
@@ -51,7 +46,7 @@ try {
     }
 
     Write-Host "Updated to $($release.tag_name)."
-    Write-Host "Runtime DLLs were installed beside the executable."
+    Write-Host "The game executable contains its GLFW, GLEW and C++ runtime dependencies."
     Write-Host "Your worlds and settings were left untouched."
     Write-Host "Previous files are backed up with the .backup extension."
 }
