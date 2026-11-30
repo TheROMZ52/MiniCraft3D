@@ -64,9 +64,16 @@ jobs:
         run: |
           g++ tests/atlas_tests.cpp -o atlas-tests.exe -std=c++17 -Wall -Wextra
           ./atlas-tests.exe
-      - name: Compile game
+      - name: Compile standalone game
         shell: msys2 {0}
-        run: g++ main.cpp src/gameplay/gameplay.cpp -o MiniCraft3D.exe -std=c++17 -O2 -Wall -Wextra -lglfw3 -lglew32 -lopengl32 -lgdi32 -luser32 -lshell32
+        run: |
+          test -f /ucrt64/lib/libglfw3.a
+          test -f /ucrt64/lib/libglew32.a
+          g++ main.cpp src/gameplay/gameplay.cpp -o MiniCraft3D.exe -std=c++17 -O2 -Wall -Wextra -DGLEW_STATIC -static-libgcc -static-libstdc++ -Wl,-Bstatic -lglfw3 -lglew32 -Wl,-Bdynamic -lopengl32 -lgdi32 -luser32 -lshell32
+          if objdump -p MiniCraft3D.exe | grep -Ei 'DLL Name: (glfw3|glew32|libstdc\+\+-6|libgcc_s_seh-1|libwinpthread-1)\.dll'; then
+            echo "Unexpected third-party runtime DLL dependency found."
+            exit 1
+          fi
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
