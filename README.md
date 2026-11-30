@@ -73,7 +73,6 @@ Settings are saved to `MiniCraft3D.cfg` and include FOV, mouse sensitivity, rend
 - Windows 10/11 x64
 - MSYS2 UCRT64 with GCC/G++ for building
 - GLFW, GLEW and GLM development packages
-- The build script copies the required Windows runtime DLLs (`glfw3.dll`, `glew32.dll`, `libstdc++-6.dll`, `libgcc_s_seh-1.dll` and `libwinpthread-1.dll`) beside the executable.
 
 Install packages in the MSYS2 UCRT64 terminal:
 
@@ -83,9 +82,11 @@ pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-glfw mingw-w6
 
 ## Build and update
 
-Run `build.bat` from the project directory. It creates `MiniCraft3D.exe` and copies all five required runtime DLLs into the same directory. Distribute the executable together with those DLLs; copying only the EXE will not work.
+Run `build.bat` from the project directory. It links GLFW, GLEW and the GCC C++ runtime statically into `MiniCraft3D.exe`; no third-party runtime DLLs need to be distributed. Windows system libraries such as `opengl32.dll`, `gdi32.dll` and `user32.dll` remain normal operating-system dependencies.
 
-Run `update.bat` to download the executable, runtime DLLs and texture atlas from the latest published GitHub release. Each of these seven assets must be attached to the release. Releases are published when a `v*` tag is pushed.
+The build script checks for `libglfw3.a` and `libglew32.a` before compiling. Distribute `MiniCraft3D.exe` by itself. The external texture atlas is optional because the game generates a built-in atlas at startup.
+
+Run `update.bat` to download the executable and optional texture atlas from the latest published GitHub release. Releases are published when a `v*` tag is pushed.
 
 ## Controls
 
