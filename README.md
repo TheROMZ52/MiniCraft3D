@@ -71,9 +71,9 @@ Settings are saved to `MiniCraft3D.cfg` and include FOV, mouse sensitivity, rend
 ## Requirements
 
 - Windows 10/11 x64
-- MSYS2 UCRT64
-- GCC/G++
-- GLFW, GLEW and GLM
+- MSYS2 UCRT64 with GCC/G++ for building
+- GLFW, GLEW and GLM development packages
+- The build script copies the required Windows runtime DLLs (`glfw3.dll`, `glew32.dll`, `libstdc++-6.dll`, `libgcc_s_seh-1.dll` and `libwinpthread-1.dll`) beside the executable.
 
 Install packages in the MSYS2 UCRT64 terminal:
 
@@ -83,9 +83,9 @@ pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-glfw mingw-w6
 
 ## Build and update
 
-Run `build.bat` from the project directory, then launch `MiniCraft3D.exe`.
+Run `build.bat` from the project directory. It creates `MiniCraft3D.exe` and copies all five required runtime DLLs into the same directory. Distribute the executable together with those DLLs; copying only the EXE will not work.
 
-Run `update.bat` to download the executable from the latest published GitHub release. Releases are published when a `v*` tag is pushed.
+Run `update.bat` to download the executable, runtime DLLs and texture atlas from the latest published GitHub release. Each of these seven assets must be attached to the release. Releases are published when a `v*` tag is pushed.
 
 ## Controls
 
